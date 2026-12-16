@@ -50,6 +50,8 @@ Input handling and validation mirror the upstream Go implementation.
 ## Local development
 
 ```bash
+git clone https://github.com/hongkongkiwi-cloudflare/cf-osv-mcp.git
+cd cf-osv-mcp
 pnpm install
 echo 'MCP_AUTH_TOKEN=local-dev-token' > .dev.vars
 pnpm dev
@@ -91,3 +93,7 @@ needed there.
 `upstream/` keeps the reference Go implementation unmodified (Apache-2.0) at the
 commit recorded in `upstream/COMMIT`. See `NOTICE`. This project is not
 affiliated with StacklokLabs or Google.
+
+## License
+
+Apache-2.0. See `LICENSE` and `NOTICE`.
