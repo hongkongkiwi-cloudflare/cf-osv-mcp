@@ -1,4 +1,4 @@
-import { errorMessage } from "./guards";
+import { errorMessage } from "./guards.js";
 
 const OSV_BASE_URL = "https://api.osv.dev/v1";
 const REQUEST_TIMEOUT_MS = 30_000;

@@ -4,14 +4,20 @@
   "private": true,
   "type": "module",
   "description": "Authenticated MCP server for OSV vulnerability lookups on Cloudflare Workers",
+  "bin": {
+    "cf-osv-mcp": "./dist/cli.js",
+    "osv-mcp": "./dist/cli.js"
+  },
   "scripts": {
     "dev": "env -u HTTP_PROXY -u HTTPS_PROXY wrangler dev",
     "deploy": "env -u HTTP_PROXY -u HTTPS_PROXY wrangler deploy",
+    "build": "pnpm run build:cli",
+    "build:cli": "tsc -p tsconfig.cli.json && chmod +x dist/cli.js",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "env -u HTTP_PROXY -u HTTPS_PROXY pnpm run lint && pnpm run typecheck && pnpm run test"
+    "check": "env -u HTTP_PROXY -u HTTPS_PROXY pnpm run lint && pnpm run typecheck && pnpm run build:cli && pnpm run test"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.2",
