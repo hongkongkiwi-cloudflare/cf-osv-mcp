@@ -20,7 +20,7 @@
     "check": "env -u HTTP_PROXY -u HTTPS_PROXY pnpm run lint && pnpm run typecheck && pnpm run build:cli && pnpm run test"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.2",
+    "@biomejs/biome": "^2.6.12",
     "@cloudflare/workers-types": "^5.20261210.1",
     "@types/node": "^26.6.12",
     "typescript": "^7.0.2",
