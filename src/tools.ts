@@ -1,10 +1,10 @@
-import { isRecord, readString } from "./guards";
+import { isRecord, readString } from "./guards.js";
 import {
   getVulnerability,
   queryVulnerabilities,
   queryVulnerabilitiesBatch,
-} from "./osv";
-import type { OsvQuery } from "./osv";
+} from "./osv.js";
+import type { OsvQuery } from "./osv.js";
 
 export interface ToolDefinition {
   name: string;
