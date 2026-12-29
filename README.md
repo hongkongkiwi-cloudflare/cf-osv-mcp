@@ -32,6 +32,30 @@ https://<worker-name>.<your-subdomain>.workers.dev/mcp
 
 Input handling and validation mirror the upstream Go implementation.
 
+## CLI usage
+
+Build the local CLI (`osv-mcp` / `cf-osv-mcp`, Node 24+):
+
+```bash
+pnpm install
+pnpm run build:cli
+```
+
+```bash
+# Single package, purl, or commit
+pnpm exec osv-mcp query --package lodash --ecosystem npm --version 4.17.20
+pnpm exec osv-mcp query --purl pkg:npm/lodash@4.17.20
+pnpm exec osv-mcp query --commit 6879efc2c1596d11a6a6ad296f80063b558d5e0f
+
+# Batch query from JSON, file, or stdin
+pnpm exec osv-mcp batch --json '[{"package_name":"lodash","ecosystem":"npm","version":"4.17.20"}]'
+pnpm exec osv-mcp batch --file queries.json
+
+# Advisory lookup & tool schema inspection
+pnpm exec osv-mcp get GHSA-35jh-r3h4-6jhm
+pnpm exec osv-mcp tools
+```
+
 ## Client configuration
 
 ```json
